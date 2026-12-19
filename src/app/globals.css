@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Lets the `dark:` variant follow the .dark class that next-themes puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens: one place to change the whole palette. */
+:root {
+  --page: #fafafa;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --line: #e4e4e7;
+  --fg: #18181b;
+  --fg-muted: #52525b;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-fg: #ffffff;
+}
+
+.dark {
+  --page: #09090b;
+  --surface: #18181b;
+  --surface-muted: #27272a;
+  --line: #34343a;
+  --fg: #fafafa;
+  --fg-muted: #a1a1aa;
+  --accent: #14b8a6;
+  --accent-hover: #2dd4bf;
+  --accent-fg: #042f2e;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--page);
+  color: var(--fg);
+}
+
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
